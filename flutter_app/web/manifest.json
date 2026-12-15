@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#F4F6F8",
     "theme_color": "#2563EB",
-    "description": "Sign Language Translator (English, Hindi, Nepali, Arabic)",
+    "description": "Sign Language Translator (English, Hindi, Nepali)",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

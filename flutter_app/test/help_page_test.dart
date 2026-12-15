@@ -11,18 +11,17 @@ import 'package:sign_translator/theme.dart';
 const _translations = {
   'hello': {
     'en': 'Hello',
-    'ar': 'السلام عليكم',
     'hi': 'नमस्ते',
     'ne': 'नमस्ते',
   },
-  'water': {'en': 'Water', 'ar': 'ماء', 'hi': 'पानी', 'ne': 'पानी'},
+  'water': {'en': 'Water', 'hi': 'पानी', 'ne': 'पानी'},
   'nothing': null,
 };
 
 Widget _app(AppText text) => MaterialApp(
   theme: buildTheme(Brightness.light),
   home: Directionality(
-    textDirection: text.isArabic ? TextDirection.rtl : TextDirection.ltr,
+    textDirection: TextDirection.ltr,
     child: HelpPage(text: text),
   ),
 );
@@ -40,7 +39,6 @@ void main() {
     for (final text in texts.skip(1)) {
       expect(text.steps.length, texts.first.steps.length);
       expect(text.questions.length, texts.first.questions.length);
-      // No English leakage: Hindi/Nepali steps/questions differ from English.
     }
     expect(
       AppText(Language.hi, _translations).word('hello'),
@@ -66,7 +64,6 @@ void main() {
     final words = (jsonDecode(file) as Map<String, dynamic>)..remove('nothing');
     expect(signGuides.keys, words.keys);
     words.forEach((label, names) {
-      expect(signGuides[label]!.arabicName, names['ar']);
       expect(signGuides[label]!.englishName, names['en']);
       expect(signGuides[label]!.hindiName, names['hi']);
       expect(signGuides[label]!.nepaliName, names['ne']);
@@ -81,14 +78,14 @@ void main() {
   });
 
   testWidgets('a sign opens its steps and video button', (tester) async {
-    const text = AppText(Language.ar, {});
+    const text = AppText(Language.en, {});
     await tester.pumpWidget(_app(text));
     await tester.tap(find.text(text.signs));
     await tester.pumpAndSettle();
     final guide = signGuides['hello']!;
-    await tester.tap(find.text(guide.arabicName));
+    await tester.tap(find.text(guide.englishName));
     await tester.pumpAndSettle();
-    expect(find.text(guide.arabic), findsOneWidget);
+    expect(find.text(guide.english), findsOneWidget);
     expect(find.text(text.watchVideo), findsOneWidget);
   });
 

@@ -3,8 +3,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'strings.dart';
 
 /// Says the translated words out loud, in the on-screen language when the device
-/// has a voice for it, otherwise in English. Muting is the sound button in the
-/// top bar. Languages: English, Hindi, Nepali, Arabic (falls back to English).
+/// has a voice for it, otherwise in English. Languages: English, Hindi, Nepali.
 class Speaker {
   final FlutterTts _tts = FlutterTts();
   bool muted = false;
@@ -14,7 +13,6 @@ class Speaker {
     Language.en: 'en-US',
     Language.hi: 'hi-IN',
     Language.ne: 'ne-NP',
-    Language.ar: 'ar-SA',
   };
 
   /// Says [texts] (the same words in every language) in [language] if a voice

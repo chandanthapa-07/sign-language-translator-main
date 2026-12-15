@@ -274,7 +274,6 @@ class _HomePageState extends State<HomePage> {
                   ButtonSegment(value: Language.en, label: Text('English')),
                   ButtonSegment(value: Language.hi, label: Text('हिन्दी')),
                   ButtonSegment(value: Language.ne, label: Text('नेपाली')),
-                  ButtonSegment(value: Language.ar, label: Text('عربي')),
                 ],
                 selected: {widget.language},
                 showSelectedIcon: false,

@@ -12,9 +12,9 @@ void main() {
   runApp(TranslatorApp(connection: EngineConnection(serverAddress())));
 }
 
-/// Holds the two choices that change the whole app: the language (which also sets
-/// the reading direction) and light or dark mode, which follows the device until the
-/// signer picks one.
+/// Holds the two choices that change the whole app: the language (English,
+/// Hindi, Nepali — English is the main language) and light or dark mode, which
+/// follows the device until the signer picks one.
 class TranslatorApp extends StatefulWidget {
   const TranslatorApp({super.key, required this.connection});
 
@@ -36,13 +36,6 @@ class _TranslatorAppState extends State<TranslatorApp> {
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: _themeMode,
-      // Above the navigator, so menus and tooltips get the direction too.
-      builder: (context, child) => Directionality(
-        textDirection: _language == Language.ar
-            ? TextDirection.rtl
-            : TextDirection.ltr,
-        child: child!,
-      ),
       home: HomePage(
         connection: widget.connection,
         language: _language,

@@ -38,7 +38,7 @@ flowchart LR
   time and linking words — `hello, thank_you, yes, no, help, water, sorry, doctor,
   hospital, father, mother, school, today, tomorrow, …` (full list in
   [`labels_translation.json`](labels_translation.json) / [`model/labels.json`](model/labels.json)).
-- **Bilingual UI** — **English** (default), Hindi, Nepali or Arabic (RTL), light/dark mode, spoken output in the
+- **Multilingual UI** — **English** (main/default), Hindi or Nepali, light/dark mode, spoken output in the
   on-screen language with English fallback (`flutter_app/` + `phone_app/`). Theme colour: **blue** (`#2563EB`).
 - **Three runtimes, one model:**
   1. **Desktop chat app** — `app.py` (FastAPI + WebSockets) runs the camera/model and

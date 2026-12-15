@@ -208,7 +208,7 @@ def run(frames, predict, labels, translations, show):
             if word:
                 words.append(word)
                 confidence = translator.probabilities[labels.index(word)]
-                print(f"{t:7.2f}s  {english(word, translations)}  |  {hindi(word, translations)}  |  {nepali(word, translations)}  |  {arabic(word, translations)}  ({confidence:.0%})", flush=True)
+                print(f"{t:7.2f}s  {english(word, translations)}  |  {hindi(word, translations)}  |  {nepali(word, translations)}  ({confidence:.0%})", flush=True)
             if not show:
                 continue
             tracker.draw(frame, tracked)
@@ -267,11 +267,6 @@ def hindi(label, translations):
 def nepali(label, translations):
     entry = translations.get(label) or {}
     return entry.get("ne") or label.replace("_", " ")
-
-
-def arabic(label, translations):
-    entry = translations.get(label) or {}
-    return entry.get("ar") or label
 
 
 if __name__ == "__main__":

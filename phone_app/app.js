@@ -9,25 +9,7 @@ import { loadModel } from './model.js';
 import { Translator, track, frameFeatures, NOTHING, CONFIDENCE } from './translator.js';
 
 const TEXT = {
-  ar: {
-    dir: 'rtl', title: 'مترجم لغة الإشارة', other: 'EN', help: 'المساعدة',
-    startText: 'ترجمة لغة الإشارة السعودية إلى كلام مكتوب ومسموع. كل شيء يعمل داخل جوالك.',
-    start: 'ابدأ', loading: 'جارٍ التحميل…', loadingDone: '', cameraError: 'تعذّر فتح الكاميرا. اسمح للمتصفح باستخدامها ثم أعد المحاولة.',
-    loadError: 'تعذّر تحميل المترجم. تأكد من الاتصال بالإنترنت أول مرة ثم أعد المحاولة.',
-    noBody: 'أظهر رأسك وكتفيك', noHands: 'لا توجد يد', handsIn: 'اليد ظاهرة',
-    closer: 'اقترب من الكاميرا', back: 'ابتعد قليلاً', center: 'توسّط الصورة',
-    placeholder: 'الكلمات تتجمع هنا لتكوين جملة.', history: 'السجل', historyEmpty: 'الكلمات المترجمة تظهر هنا.',
-    helpTitle: 'طريقة الاستخدام',
-    steps: [
-      'ثبّت الجوال أمامك، بحيث يظهر رأسك وكتفاك وبطنك في الصورة.',
-      'اضغط «ابدأ» واسمح باستخدام الكاميرا.',
-      'أدِّ الإشارة مرة واحدة بسرعة طبيعية، ثم أنزل يديك.',
-      'تظهر الكلمة في الجملة وتُنطق. زر الرجوع يحذف آخر كلمة.',
-      'لإضافة التطبيق إلى الشاشة الرئيسية: زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».',
-    ],
-    signsTitle: 'الإشارات', signsNote: 'من القاموس الرسمي للغة الإشارة السعودية (الجمعية السعودية للإعاقة السمعية).',
-    oneHand: 'باليد اليمنى', bothHands: 'باليدين', video: 'مشاهدة الفيديو',
-  },
+,
   en: {
     dir: 'ltr', title: 'Sign Translator', other: 'हिन्दी', help: 'Help',
     startText: 'Turns Saudi Sign Language into written and spoken words. Everything runs on your phone.',
@@ -134,7 +116,7 @@ function render() {
   document.documentElement.dir = text.dir;
   document.title = text.title;
   $('title').textContent = text.title;
-  $('lang').textContent = state.lang === 'en' ? 'हिन्दी' : state.lang === 'hi' ? 'नेपाली' : state.lang === 'ne' ? 'English' : 'English';
+  $('lang').textContent = state.lang === 'en' ? 'हिन्दी' : state.lang === 'hi' ? 'नेपाली' : 'English';
   $('help').innerHTML = svg(ICONS.help);
   $('help').setAttribute('aria-label', text.help);
   $('startText').textContent = text.startText;
@@ -204,21 +186,21 @@ function renderHelp() {
 
 function voiceFor(lang) {
   const voices = speechSynthesis.getVoices();
-  const code = { en: 'en', hi: 'hi', ne: 'ne', ar: 'ar' }[lang] || lang;
+  const code = { en: 'en', hi: 'hi', ne: 'ne' }[lang] || lang;
   return voices.find((v) => v.lang.toLowerCase().startsWith(code)) || null;
 }
 
-// Says the given labels in the screen's language. With no Arabic voice on the device it
+// Says the given labels in the screen's language. With no voice for the shown language it
 // says the English words instead, like the Flutter app.
 function say(labels) {
   if (!('speechSynthesis' in window) || !labels.length) return;
   let lang = state.lang;
   let voice = voiceFor(lang);
-  const fallback = ['hi','ne','ar'].includes(lang) ? 'en' : null;
+  const fallback = ['hi','ne'].includes(lang) ? 'en' : null;
   if (!voice && fallback) { lang = fallback; voice = voiceFor(lang); }
   const line = labels.map((label) => (model.translations[label] || {})[lang] || label.replaceAll('_', ' ')).join(' ');
   const utterance = new SpeechSynthesisUtterance(line);
-  utterance.lang = { en: 'en-US', hi: 'hi-IN', ne: 'ne-NP', ar: 'ar-SA' }[lang] || 'en-US';
+  utterance.lang = { en: 'en-US', hi: 'hi-IN', ne: 'ne-NP' }[lang] || 'en-US';
   if (voice) utterance.voice = voice;
   speechSynthesis.cancel();
   speechSynthesis.speak(utterance);
@@ -448,7 +430,7 @@ function showStatus(tracked, aspect) {
 
 function addWord(label, confidence) {
   const now = new Date();
-  state.words.push({ label, confidence, time: now.toLocaleTimeString(state.lang === 'ne' ? 'ne-NP' : state.lang === 'hi' ? 'hi-IN' : state.lang === 'ar' ? 'ar-SA' : 'en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) });
+  state.words.push({ label, confidence, time: now.toLocaleTimeString(state.lang === 'ne' ? 'ne-NP' : state.lang === 'hi' ? 'hi-IN' : 'en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) });
   window.translatedWords.push(label);
   renderSentence();
   renderHistory();
@@ -459,10 +441,10 @@ function addWord(label, confidence) {
 
 $('startButton').addEventListener('click', start);
 $('lang').addEventListener('click', () => {
-  const LANG_ORDER = ['en','hi','ne','ar'];
+  const LANG_ORDER = ['en','hi','ne'];
   state.lang = LANG_ORDER[(LANG_ORDER.indexOf(state.lang) + 1) % LANG_ORDER.length];
   localStorageSet('lang', state.lang);
-  $('lang').textContent = state.lang === 'en' ? 'हिन्दी' : state.lang === 'hi' ? 'नेपाली' : state.lang === 'ne' ? 'English' : 'English';
+  $('lang').textContent = state.lang === 'en' ? 'हिन्दी' : state.lang === 'hi' ? 'नेपाली' : 'English';
   render();
 });
 $('sound').addEventListener('click', () => {
