@@ -1,7 +1,7 @@
 // Keeps the app working offline after the first visit: every file the app loads is
 // stored on the phone and served from there. Change VERSION after updating the app so
 // phones fetch the new files.
-const VERSION = 'sign-translator-v1';
+const VERSION = 'sign-translator-v2';
 const CORE = [
   './', 'index.html', 'style.css', 'app.js', 'model.js', 'translator.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/Icon-192.png', 'icons/Icon-512.png',

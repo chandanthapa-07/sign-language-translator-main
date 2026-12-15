@@ -1,6 +1,8 @@
 # Python
 __pycache__/
 *.pyc
+.venv/
+venv/
 
 # Each run's logs: decisions and test results from this computer
 logs/

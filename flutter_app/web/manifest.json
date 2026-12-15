@@ -1,11 +1,11 @@
 {
-    "name": "مترجم لغة الإشارة",
-    "short_name": "مترجم الإشارة",
+    "name": "Sign Language Translator",
+    "short_name": "Sign Translator",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F4F6F8",
-    "theme_color": "#0F766E",
-    "description": "مترجم لغة الإشارة السعودية",
+    "theme_color": "#2563EB",
+    "description": "Sign Language Translator (English, Hindi, Nepali, Arabic)",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

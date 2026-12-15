@@ -29,7 +29,7 @@ const TEXT = {
     oneHand: 'باليد اليمنى', bothHands: 'باليدين', video: 'مشاهدة الفيديو',
   },
   en: {
-    dir: 'ltr', title: 'Sign Translator', other: 'عربي', help: 'Help',
+    dir: 'ltr', title: 'Sign Translator', other: 'हिन्दी', help: 'Help',
     startText: 'Turns Saudi Sign Language into written and spoken words. Everything runs on your phone.',
     start: 'Start', loading: 'Loading…', loadingDone: '', cameraError: 'Could not open the camera. Allow the browser to use it, then try again.',
     loadError: 'Could not load the translator. Connect to the internet the first time, then try again.',
@@ -47,7 +47,46 @@ const TEXT = {
     signsTitle: 'Signs', signsNote: 'From the official Saudi Sign Language dictionary (Saudi Association for Hearing Impairment).',
     oneHand: 'right hand', bothHands: 'both hands', video: 'Watch the video',
   },
+  hi: {
+    dir: 'ltr', title: 'सांकेतिक भाषा अनुवादक', other: 'नेपाली', help: 'सहयोग',
+    startText: 'भारतीय सांकेतिक भाषा को लिखित और बोले गए शब्दों में बदलता है। सब कुछ आपके फोन पर चलता है।',
+    start: 'शुरू करें', loading: 'लोड हो रहा है…', loadingDone: '', cameraError: 'कैमरा नहीं खुल सका। ब्राउज़र को अनुमति दें, फिर से कोशिश करें।',
+    loadError: 'अनुवादक लोड नहीं हो सका। पहली बार इंटरनेट से कनेक्ट हों, फिर से कोशिश करें।',
+    noBody: 'अपना सिर और कंधे दिखाएं', noHands: 'कोई हाथ नहीं', handsIn: 'हाथ दिख रहा है',
+    closer: 'कैमरे के पास आएं', back: 'थोड़ा पीछे हटें', center: 'तस्वीर के बीच में आएं',
+    placeholder: 'शब्द यहाँ मिलकर वाक्य बनते हैं।', history: 'इतिहास', historyEmpty: 'अनुवादित शब्द यहाँ दिखेंगे।',
+    helpTitle: 'उपयोग कैसे करें',
+    steps: [
+      'फोन को अपने सामने खड़ा करें, ताकि आपका सिर, कंधे और पेट तस्वीर में दिखें।',
+      'शुरू करें पर टैप करें और कैमरे की अनुमति दें।',
+      'संकेत एक बार सामान्य गति से बनाएं, फिर हाथ नीचे रखें।',
+      'शब्द वाक्य में जुड़ता है और बोला जाता है। पूर्ववत बटन अंतिम शब्द हटाता है।',
+      'एप को होम स्क्रीन पर जोड़ने के लिए: सफारी का शेयर बटन, फिर “होम स्क्रीन पर जोड़ें।”',
+    ],
+    signsTitle: 'संकेत', signsNote: 'भारतीय सांकेतिक भाषा शब्दकोश से।',
+    oneHand: 'दायां हाथ', bothHands: 'दोनों हाथ', video: 'वीडियो देखें',
+  },
+  ne: {
+    dir: 'ltr', title: 'साङ्केतिक भाषा अनुवादक', other: 'English', help: 'सहयोग',
+    startText: 'नेपाली साङ्केतिक भाषा लिप्यन्त्रित र बोलेका शब्दमा परिणत गर्दछ। सबै तपाईंको फोनमा चल्छ।',
+    start: 'सुरु गर्नुहोस्', loading: 'लोड हुँदैछ…', loadingDone: '', cameraError: 'क्यामेरा खोल्न सकिएन। ब्राउजरलाई अनुमति दिनुहोस्, फेरि प्रयास गर्नुहोस्।',
+    loadError: 'अनुवादक लोड गर्न सकिएन। पहिलो पटक इन्टरनेटसँग जडान हुनुहोस्, फेरि प्रयास गर्नुहोस्।',
+    noBody: 'अपनो टाउको र काँध देखाउनुहोस्', noHands: 'कुनै हात छैन', handsIn: 'हात देखिएको छ',
+    closer: 'क्यामेराको नजिक आउनुहोस्', back: 'थोरै पछाडि सर्नुहोस्', center: 'तस्बिरको बीचमा आउनुहोस्',
+    placeholder: 'शब्दहरू यहाँ मिलेर वाक्य बन्छन्।', history: 'इतिहास', historyEmpty: 'अनुवादित शब्दहरू यहाँ देखिनेछन्।',
+    helpTitle: 'प्रयोग गर्ने तरिका',
+    steps: [
+      'फोनलाई आफ्नो अगाडि राख्नुहोस्, ताकि तपाईंको टाउको, काँध र पेट तस्बिरमा देखियोस्।',
+      'सुरु गर्नुहोस् मा ट्याप गर्नुहोस् र क्यामेराको अनुमति दिनुहोस्।',
+      'सङ्केत सामान्य गतिमा एकपटक गर्नुहोस्, त्यसपछि हात तल राख्नुहोस्।',
+      'शब्द वाक्यमा थपिन्छ र बोलिन्छ। उल्टो गर्ने बटनले अन्तिम शब्द हटाउँछ।',
+      'एपलाई होम स्क्रिनमा थप्नुहोस्: सफारीको शेयर बटन, त्यसपछि “होम स्क्रिनमा थप्नुहोस्।”',
+    ],
+    signsTitle: 'सङ्केतहरू', signsNote: 'नेपाली साङ्केतिक शब्दकोशबाट।',
+    oneHand: 'दायाँ हात', bothHands: 'दुवै हात', video: 'भिडियो हेर्नुहोस्',
+  },
 };
+
 
 const ICONS = {
   sound: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
@@ -95,7 +134,7 @@ function render() {
   document.documentElement.dir = text.dir;
   document.title = text.title;
   $('title').textContent = text.title;
-  $('lang').textContent = text.other;
+  $('lang').textContent = state.lang === 'en' ? 'हिन्दी' : state.lang === 'hi' ? 'नेपाली' : state.lang === 'ne' ? 'English' : 'English';
   $('help').innerHTML = svg(ICONS.help);
   $('help').setAttribute('aria-label', text.help);
   $('startText').textContent = text.startText;
@@ -165,7 +204,8 @@ function renderHelp() {
 
 function voiceFor(lang) {
   const voices = speechSynthesis.getVoices();
-  return voices.find((v) => v.lang.toLowerCase().startsWith(lang)) || null;
+  const code = { en: 'en', hi: 'hi', ne: 'ne', ar: 'ar' }[lang] || lang;
+  return voices.find((v) => v.lang.toLowerCase().startsWith(code)) || null;
 }
 
 // Says the given labels in the screen's language. With no Arabic voice on the device it
@@ -174,13 +214,11 @@ function say(labels) {
   if (!('speechSynthesis' in window) || !labels.length) return;
   let lang = state.lang;
   let voice = voiceFor(lang);
-  if (lang === 'ar' && !voice) {
-    lang = 'en';
-    voice = voiceFor('en');
-  }
+  const fallback = ['hi','ne','ar'].includes(lang) ? 'en' : null;
+  if (!voice && fallback) { lang = fallback; voice = voiceFor(lang); }
   const line = labels.map((label) => (model.translations[label] || {})[lang] || label.replaceAll('_', ' ')).join(' ');
   const utterance = new SpeechSynthesisUtterance(line);
-  utterance.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
+  utterance.lang = { en: 'en-US', hi: 'hi-IN', ne: 'ne-NP', ar: 'ar-SA' }[lang] || 'en-US';
   if (voice) utterance.voice = voice;
   speechSynthesis.cancel();
   speechSynthesis.speak(utterance);
@@ -402,7 +440,7 @@ function showStatus(tracked, aspect) {
     const label = model.labels[top];
     guess.hidden = label === NOTHING || p[top] < 0.5;
     guess.textContent = `${wordText(label)}  ${Math.round(p[top] * 100)}%`;
-    guess.style.outline = p[top] >= CONFIDENCE ? '2px solid #2DD4BF' : 'none';
+    guess.style.outline = p[top] >= CONFIDENCE ? '2px solid #60A5FA' : 'none';
   } else {
     guess.hidden = true;
   }
@@ -410,7 +448,7 @@ function showStatus(tracked, aspect) {
 
 function addWord(label, confidence) {
   const now = new Date();
-  state.words.push({ label, confidence, time: now.toLocaleTimeString(state.lang === 'ar' ? 'ar-SA' : 'en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) });
+  state.words.push({ label, confidence, time: now.toLocaleTimeString(state.lang === 'ne' ? 'ne-NP' : state.lang === 'hi' ? 'hi-IN' : state.lang === 'ar' ? 'ar-SA' : 'en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) });
   window.translatedWords.push(label);
   renderSentence();
   renderHistory();
@@ -421,8 +459,10 @@ function addWord(label, confidence) {
 
 $('startButton').addEventListener('click', start);
 $('lang').addEventListener('click', () => {
-  state.lang = state.lang === 'ar' ? 'en' : 'ar';
+  const LANG_ORDER = ['en','hi','ne','ar'];
+  state.lang = LANG_ORDER[(LANG_ORDER.indexOf(state.lang) + 1) % LANG_ORDER.length];
   localStorageSet('lang', state.lang);
+  $('lang').textContent = state.lang === 'en' ? 'हिन्दी' : state.lang === 'hi' ? 'नेपाली' : state.lang === 'ne' ? 'English' : 'English';
   render();
 });
 $('sound').addEventListener('click', () => {

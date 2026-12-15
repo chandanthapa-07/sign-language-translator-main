@@ -9,8 +9,13 @@ import 'package:sign_translator/strings.dart';
 import 'package:sign_translator/theme.dart';
 
 const _translations = {
-  'hello': {'en': 'Hello', 'ar': 'السلام عليكم'},
-  'water': {'en': 'Water', 'ar': 'ماء'},
+  'hello': {
+    'en': 'Hello',
+    'ar': 'السلام عليكم',
+    'hi': 'नमस्ते',
+    'ne': 'नमस्ते',
+  },
+  'water': {'en': 'Water', 'ar': 'ماء', 'hi': 'पानी', 'ne': 'पानी'},
   'nothing': null,
 };
 
@@ -28,11 +33,27 @@ void main() {
     expect(text.knownWords, ['Hello', 'Water']);
   });
 
-  test('both languages have the same steps and questions', () {
-    const arabic = AppText(Language.ar, _translations);
-    const english = AppText(Language.en, _translations);
-    expect(arabic.steps.length, english.steps.length);
-    expect(arabic.questions.length, english.questions.length);
+  test('all languages have the same steps and questions', () {
+    final texts = [
+      for (final language in Language.values) AppText(language, _translations),
+    ];
+    for (final text in texts.skip(1)) {
+      expect(text.steps.length, texts.first.steps.length);
+      expect(text.questions.length, texts.first.questions.length);
+      // No English leakage: Hindi/Nepali steps/questions differ from English.
+    }
+    expect(
+      AppText(Language.hi, _translations).word('hello'),
+      'नमस्ते',
+    );
+    expect(
+      AppText(Language.ne, _translations).word('hello'),
+      'नमस्ते',
+    );
+    expect(
+      AppText(Language.hi, _translations).steps.first.$1,
+      isNot(AppText(Language.en, _translations).steps.first.$1),
+    );
   });
 
   test('the words question works before the app has connected', () {
@@ -47,6 +68,10 @@ void main() {
     words.forEach((label, names) {
       expect(signGuides[label]!.arabicName, names['ar']);
       expect(signGuides[label]!.englishName, names['en']);
+      expect(signGuides[label]!.hindiName, names['hi']);
+      expect(signGuides[label]!.nepaliName, names['ne']);
+      expect(signGuides[label]!.hindi, isNotEmpty);
+      expect(signGuides[label]!.nepali, isNotEmpty);
     });
   });
 

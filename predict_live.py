@@ -49,7 +49,7 @@ VIDEO_TAIL_SECONDS = 1.0  # after a video file ends, keep its last frame this lo
 
 WINDOW_TITLE = "Sign translator - Q quit, C clear"
 FONT = cv2.FONT_HERSHEY_SIMPLEX
-WHITE, GREY, GREEN, YELLOW = (255, 255, 255), (170, 170, 170), (80, 220, 80), (0, 210, 255)
+WHITE, GREY, BLUE, YELLOW = (255, 255, 255), (170, 170, 170), (235, 99, 37), (0, 210, 255)  # BLUE is BGR for #2563EB
 
 
 class Translator:
@@ -208,7 +208,7 @@ def run(frames, predict, labels, translations, show):
             if word:
                 words.append(word)
                 confidence = translator.probabilities[labels.index(word)]
-                print(f"{t:7.2f}s  {english(word, translations)}  |  {arabic(word, translations)}  ({confidence:.0%})", flush=True)
+                print(f"{t:7.2f}s  {english(word, translations)}  |  {hindi(word, translations)}  |  {nepali(word, translations)}  |  {arabic(word, translations)}  ({confidence:.0%})", flush=True)
             if not show:
                 continue
             tracker.draw(frame, tracked)
@@ -232,7 +232,7 @@ def draw_overlay(frame, tracked, translator, words, translations):
     elif tracked.hand_count == 0:
         lines = [("No hands detected", GREY)]
     else:
-        lines = [("Watching...", GREEN)]
+        lines = [("Watching...", BLUE)]
     if translator.probabilities is not None:
         for i in np.argsort(translator.probabilities)[::-1][:3]:
             p = translator.probabilities[i]
@@ -257,6 +257,16 @@ def draw_text(frame, text, origin, color, scale=0.6):
 def english(label, translations):
     entry = translations.get(label) or {}
     return entry.get("en") or label.replace("_", " ")
+
+
+def hindi(label, translations):
+    entry = translations.get(label) or {}
+    return entry.get("hi") or label.replace("_", " ")
+
+
+def nepali(label, translations):
+    entry = translations.get(label) or {}
+    return entry.get("ne") or label.replace("_", " ")
 
 
 def arabic(label, translations):

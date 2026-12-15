@@ -25,13 +25,13 @@ class TranslatorApp extends StatefulWidget {
 }
 
 class _TranslatorAppState extends State<TranslatorApp> {
-  Language _language = Language.ar;
+  Language _language = Language.en;
   ThemeMode _themeMode = ThemeMode.system;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'مترجم لغة الإشارة',
+      title: 'Sign Language Translator',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),

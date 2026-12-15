@@ -1,4 +1,4 @@
-// Draws the app icon, Material's sign_language symbol in white on the app's teal, and
+// Draws the app icon, Material's sign_language symbol in white on the app's blue, and
 // writes it over the launcher icons for Android and the web. Run it from flutter_app/
 // after changing the design, then rebuild:
 //
@@ -7,7 +7,7 @@
 // It's a test only because a widget test can paint with the app's own icon font.
 //
 // Android 8 and later show the adaptive icon in res/mipmap-anydpi-v26/ic_launcher.xml:
-// the teal from res/values/ic_launcher_background.xml behind ic_launcher_foreground.png,
+// the blue from res/values/ic_launcher_background.xml behind ic_launcher_foreground.png,
 // cut to the phone's own shape. Older Android versions show ic_launcher.png.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -17,14 +17,14 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _teal = Color(0xFF0F766E);
+const _blue = Color(0xFF2563EB);
 const _canvas = 512.0;
 
 enum _Style {
-  /// A rounded teal square, for places that show the picture as it is.
+  /// A rounded blue square, for places that show the picture as it is.
   rounded,
 
-  /// A full teal square that the system crops into its own shape ("maskable").
+  /// A full blue square that the system crops into its own shape ("maskable").
   square,
 
   /// Just the white symbol on nothing, for the adaptive icon's front layer. Only the
@@ -95,7 +95,7 @@ class _IconArt extends StatelessWidget {
       height: _canvas,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: style == _Style.foreground ? null : _teal,
+        color: style == _Style.foreground ? null : _blue,
         borderRadius: style == _Style.rounded
             ? BorderRadius.circular(_canvas * 0.22)
             : null,

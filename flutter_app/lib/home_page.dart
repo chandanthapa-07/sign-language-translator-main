@@ -44,7 +44,7 @@ class _HomePageState extends State<HomePage> {
   late final StreamSubscription<Word> _wordSubscription;
   AccuracyTest? _test;
   int _sentenceStart = 0; // the sentence card holds the words from here on
-  bool _arabicVoice = false; // whether this device can say the words in Arabic
+  bool _hasVoice = false; // whether this device can speak the shown language
   bool _showGuesses = false; // the panel with the model's three top guesses
 
   EngineConnection get _connection => widget.connection;
@@ -60,9 +60,19 @@ class _HomePageState extends State<HomePage> {
     _connection.testOrder.addListener(_refresh);
     _wordSubscription = _connection.words.listen(_addWord);
     _connection.start();
-    _speaker.hasArabicVoice().then((available) {
-      if (mounted) setState(() => _arabicVoice = available);
+    _refreshVoice();
+  }
+
+  void _refreshVoice() {
+    _speaker.hasVoice(widget.language).then((available) {
+      if (mounted) setState(() => _hasVoice = available);
     });
+  }
+
+  @override
+  void didUpdateWidget(HomePage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.language != widget.language) _refreshVoice();
   }
 
   @override
@@ -82,13 +92,15 @@ class _HomePageState extends State<HomePage> {
   void _refresh() => setState(() {});
 
   /// Says something out loud, in the shown language when a voice for it exists.
-  /// [pick] builds the same text from the Arabic and the English names.
+  /// [pick] builds the same text from the names in every language.
   void _speak(String Function(AppText text) pick) {
     final translations = _connection.translations.value;
     _speaker.say(
-      arabic: pick(AppText(Language.ar, translations)),
-      english: pick(AppText(Language.en, translations)),
-      preferArabic: widget.language == Language.ar,
+      texts: {
+        for (final language in Language.values)
+          language: pick(AppText(language, translations)),
+      },
+      language: widget.language,
     );
   }
 
@@ -205,8 +217,8 @@ class _HomePageState extends State<HomePage> {
     final canTest = _connection.testOrder.value.isNotEmpty && _test == null;
     final soundLabel = _speaker.muted
         ? text.soundMuted
-        : text.isArabic && !_arabicVoice
-        ? text.soundEnglishVoice
+        : widget.language != Language.en && !_hasVoice
+        ? text.soundFallbackVoice
         : text.soundOn;
     return Container(
       width: double.infinity,
@@ -259,8 +271,10 @@ class _HomePageState extends State<HomePage> {
               // whichever language the app is showing.
               SegmentedButton<Language>(
                 segments: const [
-                  ButtonSegment(value: Language.ar, label: Text('عربي')),
                   ButtonSegment(value: Language.en, label: Text('English')),
+                  ButtonSegment(value: Language.hi, label: Text('हिन्दी')),
+                  ButtonSegment(value: Language.ne, label: Text('नेपाली')),
+                  ButtonSegment(value: Language.ar, label: Text('عربي')),
                 ],
                 selected: {widget.language},
                 showSelectedIcon: false,

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// Colours that are the same in light and dark mode. The badges on the camera picture
 /// sit on the video, not on the page, so they don't follow the theme.
 abstract final class Palette {
-  static const accent = Color(0xFF0F766E);
+  static const accent = Color(0xFF2563EB); // blue (was teal/green)
   static const good = Color(0xFF15803D);
   static const bad = Color(0xFFB42318);
   static const warn = Color(0xFFB54708);
@@ -35,7 +35,7 @@ class AppColors extends ThemeExtension<AppColors> {
     line: Color(0xFFE3E8EF),
     accent: Palette.accent,
     onAccent: Color(0xFFFFFFFF),
-    bubble: Color(0xFFE6F4F1),
+    bubble: Color(0xFFEAF1FE),
     good: Palette.good,
     bad: Palette.bad,
     warn: Palette.warn,
@@ -47,9 +47,9 @@ class AppColors extends ThemeExtension<AppColors> {
     ink: Color(0xFFE6EAF0),
     muted: Color(0xFF9AA4B2),
     line: Color(0xFF2A313C),
-    accent: Color(0xFF2DD4BF),
-    onAccent: Color(0xFF04201E),
-    bubble: Color(0xFF12302C),
+    accent: Color(0xFF60A5FA),
+    onAccent: Color(0xFF0A1836),
+    bubble: Color(0xFF172E52),
     good: Color(0xFF4ADE80),
     bad: Color(0xFFF87171),
     warn: Color(0xFFFBBF24),

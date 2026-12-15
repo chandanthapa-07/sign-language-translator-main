@@ -1,20 +1,20 @@
 /* Colours follow the Flutter app (flutter_app/lib/theme.dart). */
 :root {
   --bg: #F4F6F8; --panel: #FFFFFF; --ink: #1F2933; --muted: #697586; --line: #E3E8EF;
-  --accent: #0F766E; --on-accent: #FFFFFF; --bubble: #E6F4F1;
+  --accent: #2563EB; --on-accent: #FFFFFF; --bubble: #EAF1FE;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0E1116; --panel: #171B22; --ink: #E6EAF0; --muted: #9AA4B2; --line: #2A313C;
-    --accent: #2DD4BF; --on-accent: #04201E; --bubble: #12302C;
+    --accent: #60A5FA; --on-accent: #0A1836; --bubble: #172E52;
   }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
 body {
-  font-family: -apple-system, "SF Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-family: -apple-system, "Segoe UI", Tahoma, "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-text-size-adjust: 100%;
 }
